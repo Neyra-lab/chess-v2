@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Chess club</title>
+    <meta
+      name="claude:search"
+      content="A chess game with three modes: play a computer at three difficulty levels, play a friend online with a room code, and learn how each piece moves. Includes a hint button."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Figtree:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Chess club</h1>
+      <nav class="row">
+        <button data-m="bot">Play the robot</button>
+        <button data-m="online">Play a friend</button>
+        <button data-m="learn">Learn the rules</button>
+      </nav>
+      <div class="row" id="botBar">
+        <label
+          >Difficulty
+          <select id="level">
+            <option value="0">Easy</option>
+            <option value="2" selected>Medium</option>
+            <option value="3">Hard</option>
+          </select></label
+        >
+        <button id="new">New game</button>
+        <button id="undo">Undo</button>
+      </div>
+      <div id="onlineBar" hidden>
+        <div class="row">
+          <button id="create">Create room</button>
+          <input id="code" placeholder="Room code" aria-label="Room code" />
+          <button id="join">Join</button>
+        </div>
+        <p id="room"></p>
+      </div>
+      <div class="row" id="learnBar" hidden></div>
+      <p id="status" role="status"></p>
+      <div id="board"></div>
+      <div id="toast" role="status" hidden></div>
+      <div class="row">
+        <button id="help">Help me: what should I do?</button>
+        <button id="mute">Sound: on</button>
+      </div>
+      <p id="text"></p>
+      <section id="chat" aria-label="Room chat" hidden>
+        <div id="messages" aria-live="polite"></div>
+        <form id="chatForm" class="row">
+          <input id="msg" maxlength="200" placeholder="Message your friend" aria-label="Message" autocomplete="off" />
+          <button>Send</button>
+        </form>
+      </section>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
